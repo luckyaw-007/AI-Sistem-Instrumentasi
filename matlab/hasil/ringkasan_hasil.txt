@@ -1,0 +1,15 @@
+RINGKASAN HASIL SIMULASI (02-Dec-2026 18:26:22)
+Jumlah data: latih 840, validasi 180, uji 180
+JST  akurasi latih 98.69%, validasi 98.33%, uji 98.33%, epoch terbaik 201
+Confusion matrix uji:
+   49     0     0     0
+    0    36     0     0
+    1     0    46     0
+    2     0     0    46
+  Normal      P=0.942 R=1.000 F1=0.970
+  Outer Race  P=1.000 R=1.000 F1=1.000
+  Inner Race  P=1.000 R=0.979 F1=0.989
+  Ball        P=1.000 R=0.958 F1=0.979
+Mamdani RMSE uji 9.29, r 0.976, akurasi kategori 76.1%
+ANFIS   RMSE uji 4.30, r 0.992, akurasi kategori 88.9%
+Fusi    RMSE uji 5.87, r 0.988, akurasi kategori 86.1%

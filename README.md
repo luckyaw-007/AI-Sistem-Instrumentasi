@@ -1,10 +1,10 @@
 # AI untuk Sistem Instrumentasi
 
-Kumpulan dokumen hasil kerja untuk proyek **"AI untuk Sistem Instrumentasi"**: tinjauan pustaka metode kecerdasan buatan untuk diagnosis mesin, dan penerapannya pada pemantauan vibrasi bearing motor kompresor Ingersoll-Rand SSR M200-LV/M250-LV.
+Kumpulan dokumen dan program hasil kerja untuk proyek **"AI untuk Sistem Instrumentasi"**: tinjauan pustaka metode kecerdasan buatan untuk diagnosis mesin, program diagnosis bearing berbasis JST dan logika fuzzy (MATLAB dan Python), serta penerapannya pada pemantauan vibrasi bearing motor kompresor Ingersoll-Rand SSR M200-LV/M250-LV.
 
 Penulis: Lucky Andoyo
 
-## Isi
+## Dokumen
 
 | No | Dokumen | Tanggal | Ringkasan |
 | --- | --- | --- | --- |
@@ -13,16 +13,41 @@ Penulis: Lucky Andoyo
 | 03 | [Manual Book Spreadsheet FMECA & Maintenance Plan Vibrasi Bearing M200-LV](docs/03%20Manual%20Book%20Spreadsheet%20FMECA%20Vibrasi%20Bearing%20M200-LV.docx) | 1 Des 2026 | Panduan pemakaian workbook FMECA: pengisian awal, log pengukuran mingguan, status alarm, dan review 6 bulanan |
 | 04 | [Panduan Diagnosis Vibrasi Bearing Motor – Kompresor IR SSR M250](docs/04%20Panduan%20Diagnosis%20Vibrasi%20Bearing%20Motor%20Kompresor%20IR%20SSR%20M250.docx) | 26 Nov 2026 | Frekuensi cacat bearing, titik ukur dan setting alat, batas ISO 20816-3, signature per tahap kerusakan, akar penyebab, dan tindakan |
 
+## Program
+
+Sistem diagnosis kerusakan bearing motor induksi berbasis integrasi JST dan logika fuzzy (FP MK Kecerdasan Buatan untuk Instrumentasi, TF195S13, Teknik Fisika ITS). JST mengklasifikasi kondisi bearing (Normal, Outer Race, Inner Race, Ball), sedangkan FIS Mamdani dan ANFIS mengestimasi tingkat keparahan.
+
+| Folder | Isi | Cara menjalankan |
+| --- | --- | --- |
+| [`matlab/`](matlab) | Program utama: simulasi sinyal vibrasi bearing SKF 6205, analisis envelope, ekstraksi 10 fitur, JST, FIS Mamdani (27 aturan), ANFIS, dan GUI `BearingDiagnosisApp` | MATLAB R2020b+ dengan Deep Learning Toolbox dan Fuzzy Logic Toolbox: jalankan `main_bearing_fd`, lalu `BearingDiagnosisApp`. Detail di [`matlab/README.txt`](matlab/README.txt) |
+| [`python/`](python) | Implementasi referensi dengan algoritma dan parameter yang sama, untuk validasi silang hasil MATLAB | Python 3 + NumPy, SciPy, scikit-learn, Matplotlib: `python3 bearing_ref.py hasil`. Detail di [`python/README.txt`](python/README.txt) |
+
+Ringkasan hasil MATLAB pada data uji (180 sinyal, `rng(42)`, dari [`matlab/hasil/ringkasan_hasil.txt`](matlab/hasil/ringkasan_hasil.txt)):
+
+| Model | Hasil |
+| --- | --- |
+| JST (klasifikasi 4 kondisi) | Akurasi uji 98,33% |
+| FIS Mamdani (severity) | RMSE 9,29; r 0,976; akurasi kategori 76,1% |
+| ANFIS (severity) | RMSE 4,30; r 0,992; akurasi kategori 88,9% |
+| Fusi Mamdani + ANFIS | RMSE 5,87; r 0,988; akurasi kategori 86,1% |
+
 ## Struktur
 
 ```
 AI-Sistem-Instrumentasi/
 ├── README.md
-└── docs/
-    ├── 01 Tinjauan Pustaka Kecerdasan Buatan untuk Sistem Instrumentasi.docx
-    ├── 02 FMECA dan Maintenance Plan Vibrasi Bearing M200-LV M250-LV.docx
-    ├── 03 Manual Book Spreadsheet FMECA Vibrasi Bearing M200-LV.docx
-    └── 04 Panduan Diagnosis Vibrasi Bearing Motor Kompresor IR SSR M250.docx
+├── docs/                      dokumen .docx (01–04)
+├── matlab/                    program MATLAB
+│   ├── main_bearing_fd.m      program utama (pelatihan, evaluasi, grafik)
+│   ├── BearingDiagnosisApp.m  GUI simulator diagnosis
+│   ├── ...                    fungsi pendukung (sinyal, envelope, fitur, FIS)
+│   ├── model_bearing.mat      model terlatih
+│   └── hasil/                 grafik PNG, file .fis, dataset fitur, ringkasan
+└── python/                    implementasi referensi Python
+    ├── bearing_ref.py
+    ├── figs_extra.py
+    ├── verifikasi_hasil_matlab.py
+    └── hasil/                 grafik PNG dan metrics.json
 ```
 
 ## Catatan
