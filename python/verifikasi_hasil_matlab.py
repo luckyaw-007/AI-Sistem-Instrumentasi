@@ -1,6 +1,6 @@
 import numpy as np, scipy.io as sio, re, json, sys
 sys.argv=['x','/tmp/ignore']
-d=sio.loadmat('../02_Program_MATLAB/hasil/dataset_fitur.mat')
+d=sio.loadmat('../matlab/hasil/dataset_fitur.mat')
 X=d['X']; y=d['y'].ravel().astype(int); sev=d['sev'].ravel()
 itr=d['itr'].ravel()-1; iva=d['iva'].ravel()-1; ite=d['ite'].ravel()-1
 tgt=100*sev
@@ -28,7 +28,7 @@ def mam(a,b,c):
 dfi=X[:,7:10].max(1)
 SI=np.array([mam(a,b,c) for a,b,c in zip(dfi,X[:,0],X[:,3])])
 # --- ANFIS dari file .fis
-txt=open('../02_Program_MATLAB/hasil/BearingSeverity_ANFIS.fis').read()
+txt=open('../matlab/hasil/BearingSeverity_ANFIS.fis').read()
 inmf=[[list(map(float,m.split())) for m in re.findall(r"\[Input%d\].*?(?=\[)"%i,txt,re.S)[0] and re.findall(r"gbellmf',\[([^\]]*)\]",re.findall(r"\[Input%d\](.*?)\n\n"%i,txt,re.S)[0])] for i in (1,2,3)]
 outmf=[list(map(float,m.split())) for m in re.findall(r"linear',\[([^\]]*)\]",txt)]
 rules=[list(map(int,l.split(',')[0].split())) for l in re.findall(r"^(\d+ \d+ \d+, \d+)",txt,re.M)]

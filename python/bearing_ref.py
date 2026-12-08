@@ -1,4 +1,8 @@
 """
+CATATAN: skrip versi 1, HANYA untuk bearing SKF 6205 (profil CWRU_6205), tanpa
+profil mesin / data lapangan. Untuk mesin lain & data CSI gunakan notebook
+FP_Diagnosis_Bearing_Python.ipynb (versi 2).
+
 Implementasi referensi (Python) dari algoritma yang SAMA dengan program MATLAB
 (main_bearing_fd.m). Dipakai untuk menyetel parameter dan menghasilkan grafik
 & metrik awal laporan, karena MATLAB tidak tersedia di lingkungan penyusunan.

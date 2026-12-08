@@ -1,0 +1,78 @@
+DAFTAR RUJUKAN FP – Diagnosis Kerusakan Bearing (JST + Logika Fuzzy)
+Jurnal 2021–2026: 31 artikel + 1 prosiding; data: IEA 4E EMSA 2025, KESDM HEESI 2024; buku dasar: Jang 1993, Negnevitsky 2002, Ross 2004.
+Unduh PDF tiap rujukan melalui tautan DOI (akses kampus ITS) dan simpan di folder ini sesuai syarat pengumpulan.
+
+1. Atef, M. M., Khair-Eldeen, W., Yan, J., & Nassef, M. G. A. (2022). Investigating the combined effect of multiple dent and bump faults on the vibrational behavior of ball bearings. Machines, 10(11), 1062. https://doi.org/10.3390/machines10111062
+
+2. Bahgat, B. H., El-Hay, E. A., & Elkholy, M. M. (2024). Advanced fault detection technique of three phase induction motor: Comprehensive review. Discover Electronics, 1, 9. https://doi.org/10.1007/s44291-024-00012-3
+
+3. Bensaoucha, S., Gharib, G. M., Al Soudi, M. S., Teta, A., Benzita, S., Bertal, A. S., Guiatni, A., Rabehi, A., & Benghanem, M. (2025). Robust bearing fault detection and classification using deep neural networks: A comprehensive study on the CWRU dataset. Journal Européen des Systèmes Automatisés, 58(11), 2435–2443. https://doi.org/10.18280/jesa.581120
+
+4. Cascales-Fulgencio, D., Quiles-Cucarella, E., & García-Moreno, E. (2022). Computation and statistical analysis of bearings’ time- and frequency-domain features enhanced using cepstrum pre-whitening: A ML- and DL-based classification. Applied Sciences, 12(21), 10882. https://doi.org/10.3390/app122110882
+
+5. Daş, O., Bağcı Daş, D., & Birant, D. (2023). Machine learning for fault analysis in rotating machinery: A comprehensive review. Heliyon, 9(6), e17584. https://doi.org/10.1016/j.heliyon.2023.e17584
+
+6. Ghafouri, M., Arghand, H. A., Mohammadi, S., Behzad, M., & Gelman, L. (2026). Dimensionless features and comprehensive fuzzy-based models for fault diagnosis of rolling element bearings under varying operating conditions. ISA Transactions, 173, 510–521. https://doi.org/10.1016/j.isatra.2026.04.005
+
+7. Hafidhoh, N., Atmaja, A. P., Syaifuddiin, G. N., Sumafta, I. B., Pratama, S. M., & Khasanah, H. N. (2024). Machine learning untuk prediksi kegagalan mesin dalam predictive maintenance system. Jurnal Masyarakat Informatika, 15(1).
+
+8. Hakim, M., Omran, A. A. B., Ahmed, A. N., Al-Waily, M., & Abdellatif, A. (2023). A systematic review of rolling bearing fault diagnoses based on deep learning and transfer learning: Taxonomy, overview, application, open challenges, weaknesses and recommendations. Ain Shams Engineering Journal, 14(4), 101945. https://doi.org/10.1016/j.asej.2022.101945
+
+9. Hamani, K., Kuchař, M., Kubatko, M., & Kirschner, Š. (2025). Advancements in induction motor fault diagnosis and condition monitoring: A comprehensive review. Sensors, 25(19), 5942. https://doi.org/10.3390/s25195942
+
+10. Hector, I., & Panjanathan, R. (2024). Predictive maintenance in Industry 4.0: A survey of planning models and machine learning techniques. PeerJ Computer Science, 10, e2016. https://doi.org/10.7717/peerj-cs.2016
+
+11. IEA 4E EMSA. (2025). Policy Brief #9 – Electric motor systems: Why are they important? IEA Technology Collaboration Programme on Energy Efficient End-Use Equipment. https://www.iea-4e.org/emsa/publications/policy-brief-electric-motor-systems-why-are-they-important/
+
+12. Jablonski, A. (2022). Hybrid model of rolling-element bearing vibration signal. Energies, 15(13), 4819. https://doi.org/10.3390/en15134819
+
+13. Jang, J.-S. R. (1993). ANFIS: Adaptive-network-based fuzzy inference system. IEEE Transactions on Systems, Man, and Cybernetics, 23(3), 665–685. https://doi.org/10.1109/21.256541
+
+14. Kementerian ESDM. (2025). Handbook of energy & economic statistics of Indonesia 2024. Pusat Data dan Teknologi Informasi ESDM. https://www.esdm.go.id/id/publikasi/handbook-of-energy-economic-statistics-of-indonesia
+
+15. Kudelina, K., & Raja, H. A. (2024). Neuro-fuzzy framework for fault prediction in electrical machines via vibration analysis. Energies, 17(12), 2818. https://doi.org/10.3390/en17122818
+
+16. Kumar, R. R., Andriollo, M., Cirrincione, G., Cirrincione, M., & Tortella, A. (2022). A comprehensive review of conventional and intelligence-based approaches for the fault diagnosis and condition monitoring of induction motors. Energies, 15(23), 8938. https://doi.org/10.3390/en15238938
+
+17. Liang, X., Yao, J., Zhang, W., & Wang, Y. (2023). A novel fault diagnosis of a rolling bearing method based on variational mode decomposition and an artificial neural network. Applied Sciences, 13(6), 3413. https://doi.org/10.3390/app13063413
+
+18. Liu, C. (2026). Fault diagnosis in mechanical power transmission system via improved particle swarm optimisation of multilayer perceptron classifiers. Informatica, 50(8), 363–376. https://doi.org/10.31449/inf.v50i8.11458
+
+19. Lourari, A. W., Benkedjouh, T., El Yousfi, B., & Soualhi, A. (2024). An ANFIS-based framework for the prediction of bearing’s remaining useful life. International Journal of Prognostics and Health Management, 15(1). https://doi.org/10.36001/ijphm.2024.v15i1.3791
+
+20. Negnevitsky, M. (2002). Artificial intelligence: A guide to intelligent systems. Addison Wesley.
+
+21. Patil, S. M., Desavale, R. G., & Kumbhar, S. G. (2021). Roller element bearing fault size estimation using adaptive neurofuzzy inference system. ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part B: Mechanical Engineering, 7(1), 011001. https://doi.org/10.1115/1.4048656
+
+22. Piltan, F., Duong, B. P., & Kim, J.-M. (2021). Deep learning-based adaptive neural-fuzzy structure scheme for bearing fault pattern recognition and crack size identification. Sensors, 21(6), 2102. https://doi.org/10.3390/s21062102
+
+23. Piltan, F., & Kim, J.-M. (2023). Bearing fault diagnosis using a hybrid fuzzy V-structure fault estimator scheme. Sensors, 23(2), 1021. https://doi.org/10.3390/s23021021
+
+24. Prasad, K. V. S. R., & Singh, V. (2023). Spectrum prediction indicating bearing state in induction motor by forced vibration analysis and fuzzy logic technique. Journal of Failure Analysis and Prevention, 23(5), 2204–2214. https://doi.org/10.1007/s11668-023-01756-y
+
+25. Romahadi, D., Anggara, F., Sudarma, A. F., & Xiong, H. (2021). The implementation of artificial neural networks in designing intelligent diagnosis systems for centrifugal machines using vibration signal. SINERGI, 25(1), 87–100. https://doi.org/10.22441/sinergi.2021.1.012
+
+26. Romahadi, D., Feriyanto, D., Anggara, F., Wijaya, F. P., & Dong, W. (2024). Intelligent system design for identification of unbalance and misalignment using fuzzy logic methods. SINERGI, 28(2), 241–250. https://doi.org/10.22441/sinergi.2024.2.004
+
+27. Ross, T. J. (2004). Fuzzy logic with engineering applications (2nd ed.). John Wiley & Sons.
+
+28. Sedira, M., & Felkaoui, A. (2026). A hybrid HMM-RBFNN system using relevant and non-redundant features for bearing fault classification. Comptes Rendus Mécanique, 354, 365–395. https://doi.org/10.5802/crmeca.350
+
+29. Sheikh, M. A., Bakhsh, S. T., Irfan, M., Nor, N. M., & Nowakowski, G. (2022). A review to diagnose faults related to three-phase industrial induction motors. Journal of Failure Analysis and Prevention, 22(4), 1546–1557. https://doi.org/10.1007/s11668-022-01445-2
+
+30. Shi, X., Zhang, Z., Xia, Z., Li, B., Gu, X., & Shi, T. (2022). Application of Teager–Kaiser energy operator in the early fault diagnosis of rolling bearings. Sensors, 22(17), 6673. https://doi.org/10.3390/s22176673
+
+31. Siddique, M. F., Saleem, F., Umar, M., Kim, C. H., & Kim, J.-M. (2025). A hybrid deep learning approach for bearing fault diagnosis using continuous wavelet transform and attention-enhanced spatiotemporal feature extraction. Sensors, 25(9), 2712. https://doi.org/10.3390/s25092712
+
+32. Talhaoui, H., Ameid, T., Aissa, O., & Kessal, A. (2022). Wavelet packet and fuzzy logic theory for automatic fault detection in induction motor. Soft Computing, 26(21), 11935–11949. https://doi.org/10.1007/s00500-022-07028-5
+
+33. Tama, B. A., Vania, M., Lee, S., & Lim, S. (2023). Recent advances in the application of deep learning for fault diagnosis of rotating machinery using vibration signals. Artificial Intelligence Review, 56(5), 4667–4709. https://doi.org/10.1007/s10462-022-10293-3
+
+34. Tran, Q. T., & Nguyen, S. D. (2022). Bearing fault diagnosis based on measured data online processing, domain fusion, and ANFIS. Computation, 10(9), 157. https://doi.org/10.3390/computation10090157
+
+35. Tsallis, C., Papageorgas, P., Piromalis, D., & Munteanu, R. A. (2025). Application-wise review of machine learning-based predictive maintenance: Trends, challenges, and future directions. Applied Sciences, 15(9), 4898. https://doi.org/10.3390/app15094898
+
+36. Wicaksono, H., Alimin, R., Khoswanto, H., Wijaya, J. A., & Wibisono, W. (2023). Industrial internet of things for condition-based maintenance of an induction motor. AIP Conference Proceedings, 2828, 120002. https://doi.org/10.1063/5.0164120
+
+37. Zhang, F., Zhang, Y., Guan, J., Tian, J., & Wang, Y. (2021). Fault dynamic modeling and characteristic parameter simulation of rolling bearing with inner ring local defects. Shock and Vibration, 2021, 5077366. https://doi.org/10.1155/2021/5077366
+

@@ -1,0 +1,5 @@
+file,fs,rpm,satuan,lokasi,arah,label,catatan
+KMP01_DE_H_2026-12-01.csv,25600,1485,g,DE,H,Normal,contoh: bearing diganti 2026-10 (baseline sehat)
+KMP01_DE_V_2026-12-01.csv,25600,1485,g,DE,V,Normal,contoh: baseline sehat
+KMP01_DE_A_2026-12-01.csv,25600,1485,g,DE,A,,label kosong = kondisi tidak diketahui
+KMP01_NDE_H_2026-12-01.csv,25600,1485,g,NDE,H,,

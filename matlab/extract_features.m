@@ -4,7 +4,7 @@ function [F, aux] = extract_features(x, fs, rpm, P)
 %   F (1x10) = [RMS Peak CrestFactor Kurtosis Skewness ShapeFactor
 %               ImpulseFactor EnvBPFO EnvBPFI EnvBSF]
 %   Env* = indikator spektrum envelope: jumlah puncak harmonik ke-1 dan ke-2
-%          di sekitar frekuensi kerusakan (+-3 Hz) dibagi median spektrum
+%          di sekitar frekuensi kerusakan (+-P.envTol Hz, bawaan 3) dibagi median spektrum
 %          envelope 5-600 Hz (rasio sinyal terhadap latar).
 %   aux  = struct (fe, E, ff) untuk keperluan plot.
 
@@ -22,19 +22,21 @@ fr = rpm/60;
 ff.BPFO = P.mult.BPFO*fr;
 ff.BPFI = P.mult.BPFI*fr;
 ff.BSF2 = P.mult.BSF2*fr;
-eo = env_indicator(fe, E, ff.BPFO);
-ei = env_indicator(fe, E, ff.BPFI);
-eb = env_indicator(fe, E, ff.BSF2);
+tol = 3;
+if isfield(P, 'envTol'), tol = P.envTol; end
+eo = env_indicator(fe, E, ff.BPFO, tol);
+ei = env_indicator(fe, E, ff.BPFI, tol);
+eb = env_indicator(fe, E, ff.BSF2, tol);
 
 F = [rmsv, pk, pk/rmsv, kurt, skew, rmsv/mabs, pk/mabs, eo, ei, eb];
 aux.fe = fe;  aux.E = E;  aux.ff = ff;
 end
 
-function v = env_indicator(fe, E, f0)
+function v = env_indicator(fe, E, f0, tol)
 base = median(E(fe >= 5 & fe <= 600)) + 1e-12;
 s = 0;
 for h = 1:2
-    w = fe >= h*f0 - 3 & fe <= h*f0 + 3;
+    w = fe >= h*f0 - tol & fe <= h*f0 + tol;
     s = s + max(E(w));
 end
 v = s/base;

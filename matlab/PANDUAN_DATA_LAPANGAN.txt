@@ -1,0 +1,134 @@
+PANDUAN ADAPTASI KE DATA LAPANGAN (CSI / AMS)
+Contoh kasus: motor utama kompresor Ingersoll-Rand SSR M250-LV
+==========================================================================
+
+GAMBARAN
+Model di laporan dilatih dengan data SIMULASI berbasis geometri bearing SKF 6205
+(profil CWRU_6205). Untuk mesin lain, program tidak perlu ditulis ulang. Cukup:
+  (a) isi PROFIL mesin  -> frekuensi kerusakan, fs, pita envelope ikut berubah
+  (b) KALIBRASI baseline dari pengukuran mesin sehat -> level getaran absolut
+  (c) (opsional) ikutkan pengukuran BERLABEL sebagai data latih JST
+  (d) VALIDASI dengan pengukuran berlabel yang tidak ikut dilatih
+Semua langkah bisa dari GUI (BearingDiagnosisApp) maupun Command Window.
+
+--------------------------------------------------------------------------
+LANGKAH 0 - DATA YANG PERLU DIKUMPULKAN SEBELUM MENGUKUR
+--------------------------------------------------------------------------
+[ ] Pelat nama motor: daya (kW), kutub, rpm, frekuensi (50 Hz), frame.
+[ ] Tipe bearing DE dan NDE (pelat nama motor / manual motor / catatan
+    penggantian di bagian maintenance). Contoh format: 6316 C3, NU316.
+[ ] Geometri bearing dari katalog pabrikan (nb, d, D, phi) ATAU pengali
+    BPFO/BPFI/BSF/FTF dari database bearing AMS Machinery Manager.
+    Catatan: BSF di AMS biasanya 1x BSF; program memakai 2xBSF -> kalikan 2.
+[ ] Jumlah gigi bull gear / pinion (integral gear drive) bila tersedia dari
+    manual kompresor -> frekuensi gear mesh = Z x fr poros yang bersangkutan.
+[ ] Riwayat: kapan bearing terakhir diganti / regreasing, kerusakan yang
+    pernah ditemukan (untuk label).
+
+--------------------------------------------------------------------------
+LANGKAH 1 - ISI PROFIL MESIN
+--------------------------------------------------------------------------
+Buka bearing_params.m, bagian case 'KOMPRESOR_M250', isi yang bertanda [ISI]:
+  P.bearing, P.nb, P.d, P.D, P.phi        (Opsi A), atau
+  P.multManual.BPFO/BPFI/BSF2/FTF         (Opsi B)
+  P.rpms   = rpm pelat nama (boleh beberapa nilai bila beban bervariasi)
+  P.fs     = 2,56 x Fmax pengaturan CSI (Fmax 10 kHz -> 25600)
+  P.band   = pita resonansi; pilih daerah yang bebas harmonik gear mesh
+             (lihat spektrum CSI). Default 2-5 kHz.
+  P.giGigi = jumlah gigi pada poros motor (opsional)
+Untuk mesin lain: salin seluruh blok case dan ganti nama profilnya;
+nama itu otomatis muncul di tombol "Latih ulang..." pada GUI.
+
+--------------------------------------------------------------------------
+LANGKAH 2 - LATIH MODEL AWAL (masih simulasi, sudah sesuai geometri)
+--------------------------------------------------------------------------
+GUI : tombol "Latih ulang..." -> KOMPRESOR_M250
+CLI : model = latih_model('KOMPRESOR_M250');
+Hasil: model_KOMPRESOR_M250.mat, folder hasil_KOMPRESOR_M250\ (grafik,
+       ringkasan_hasil.txt, .fis). Periksa frekuensi BPFO/BPFI di tab
+       "Profil mesin & adaptasi" terhadap nilai di AMS.
+
+--------------------------------------------------------------------------
+LANGKAH 3 - PENGUKURAN DENGAN CSI 2140 / 2130
+--------------------------------------------------------------------------
+- Besaran       : PERCEPATAN, waveform (bukan hanya spektrum), satuan g
+- Fmax          : >= 10 kHz (fs 25,6 kHz); minimal 2,2 x batas atas P.band
+- Panjang data  : >= 1 detik (lebih baik 3-10 detik -> beberapa segmen)
+- Titik         : DE & NDE motor, arah H, V, A; sensor magnet di permukaan rata
+- Kondisi       : beban normal, catat rpm aktual (tachometer / puncak 1x)
+- Ekspor        : dari AMS Machinery Manager, waveform ke CSV/TXT (satu kolom
+                  amplitudo, atau kolom waktu + amplitudo). Baris judul boleh
+                  ada; CSV dengan ';' dan koma desimal juga terbaca.
+- Penamaan file : <mesin>_<lokasi>_<arah>_<tanggal>.csv
+- Simpan juga   : laporan PeakVue / spektrum dari AMS sebagai pembanding.
+
+--------------------------------------------------------------------------
+LANGKAH 4 - ISI DAFTAR PENGUKURAN
+--------------------------------------------------------------------------
+Salin daftar_pengukuran_template.csv ke folder data, ganti namanya menjadi
+daftar_pengukuran.csv, satu baris per file:
+  file     nama file (relatif terhadap folder daftar)
+  fs       Hz (boleh kosong bila file punya kolom waktu)
+  rpm      rpm aktual saat pengukuran
+  satuan   g | m/s2 | mm/s2
+  lokasi   DE | NDE ;  arah  H | V | A
+  label    Normal | Outer Race | Inner Race | Ball | (kosong = tidak diketahui)
+  catatan  bebas
+Isi label HANYA bila kondisi diketahui pasti: mis. "Normal" untuk bearing yang
+baru diganti dan sudah running-in; jenis kerusakan bila dikonfirmasi saat
+bongkar (foto lintasan). Jangan memberi label dari hasil program ini sendiri.
+
+--------------------------------------------------------------------------
+LANGKAH 5 - JALANKAN BATCH
+--------------------------------------------------------------------------
+GUI : pilih model_KOMPRESOR_M250.mat -> tab Batch -> Pilih daftar pengukuran
+      -> JALANKAN BATCH -> Ekspor hasil (.csv)
+CLI : load model_KOMPRESOR_M250.mat
+      [T, Tseg] = batch_diagnosis('D:\data\daftar_pengukuran.csv', model);
+Keluaran per file: prediksi JST + probabilitas, konsistensi antar-segmen,
+indeks keparahan Mamdani/ANFIS/fusi, kategori, rekomendasi. Bila ada label,
+akurasi dan matriks label-vs-prediksi ditampilkan.
+
+--------------------------------------------------------------------------
+LANGKAH 6 - KALIBRASI BASELINE (butuh >= 5 pengukuran berlabel Normal)
+--------------------------------------------------------------------------
+GUI : tombol "Kalibrasi baseline (label Normal)"
+CLI : K = kalibrasi_baseline(T, model);
+Menghitung median RMS mesin sehat dan menyimpan kalibrasi_KOMPRESOR_M250.mat
+(ampScale). Peringatan muncul bila kurtosis/DFI baseline tinggi (indikasi
+pengukuran "Normal" sebenarnya tidak sehat atau ada sumber impuls lain).
+Setelah itu LATIH ULANG profil yang sama (langkah 2) -> amplitudo simulasi
+dan fungsi keanggotaan RMS pada FIS menyesuaikan level getaran mesin itu.
+
+--------------------------------------------------------------------------
+LANGKAH 7 - (OPSIONAL) IKUTKAN DATA LAPANGAN BERLABEL KE PELATIHAN JST
+--------------------------------------------------------------------------
+GUI : setelah batch, "Latih ulang..." -> pilih profil -> "Ya" untuk
+      menyertakan segmen berlabel.
+CLI : writetable(Tseg, 'fitur_latih.csv');
+      opsi.fiturNyata = 'fitur_latih.csv';
+      model = latih_model('KOMPRESOR_M250', opsi);
+Segmen lapangan hanya masuk data LATIH JST (data uji tetap simulasi);
+ANFIS tetap dilatih dari simulasi karena severity lapangan tidak diketahui.
+PENTING: pisahkan sebagian pengukuran berlabel (mesin/tanggal berbeda) yang
+TIDAK diikutkan, lalu jalankan batch dengan model baru untuk validasi jujur.
+
+--------------------------------------------------------------------------
+LANGKAH 8 - VALIDASI & PELAPORAN
+--------------------------------------------------------------------------
+- Bandingkan prediksi dengan hasil analisis AMS (PeakVue, spektrum envelope)
+  dan temuan saat bongkar.
+- Laporkan terpisah: (1) kinerja pada data simulasi, (2) kinerja pada data
+  lapangan berlabel yang tidak ikut dilatih, dengan jumlah sampelnya.
+- Data lapangan kecil (puluhan file) -> sampaikan sebagai studi kasus /
+  validasi awal, bukan klaim akurasi umum.
+
+KETERBATASAN YANG PERLU DIINGAT
+- Kompresor integral gear: harmonik gear mesh dan frekuensi poros pinion
+  dapat jatuh dekat BPFO/BPFI; periksa spektrum envelope di tab Diagnosis
+  tunggal (garis putus-putus) sebelum menyimpulkan.
+- Motor dengan bearing roller silindris (NU) di DE memakai rumus geometri yang
+  sama (phi = 0) tetapi pola impulsnya bisa berbeda dari bola.
+- Indeks keparahan bersifat relatif (0-100) terhadap model; ambang alarm
+  sebaiknya dibandingkan dengan standar ISO 10816-3 / ISO 20816-3 dan tren
+  pengukuran berkala, bukan satu pengukuran saja.

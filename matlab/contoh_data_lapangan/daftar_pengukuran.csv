@@ -1,0 +1,12 @@
+file,fs,rpm,satuan,lokasi,arah,label,catatan
+motorA_DE_H_normal1.csv,25600,1772,g,DE,H,Normal,SINTETIS - format 1 kolom (g)
+motorA_DE_V_normal2.csv,25600,1772,g,DE,V,Normal,SINTETIS - format 1 kolom (g)
+motorB_DE_H_normal3.txt,25600,1750,g,DE,H,Normal,"SINTETIS - format waktu (s) + amplitudo, baris judul"
+motorC_NDE_H_normal4.csv,25600,1750,m/s2,NDE,H,Normal,SINTETIS - amplitudo dalam m/s2
+motorD_DE_H_outer.csv,25600,1772,g,DE,H,Outer Race,SINTETIS - format 1 kolom (g); severity 0.35
+motorE_DE_V_outer.txt,25600,1750,g,DE,V,Outer Race,SINTETIS - format waktu (ms) + amplitudo; severity 0.75
+motorF_DE_H_inner.csv,25600,1772,g,DE,H,Inner Race,SINTETIS - format 1 kolom (g); severity 0.25
+motorG_DE_H_inner.csv,25600,1750,g,DE,H,Inner Race,SINTETIS - format 1 kolom (g); severity 0.80
+motorH_DE_A_ball.csv,25600,1772,g,DE,A,Ball,SINTETIS - format 1 kolom (g); severity 0.50
+motorI_DE_H_ball.csv,25600,1750,m/s2,DE,H,Ball,SINTETIS - amplitudo dalam m/s2; severity 0.90
+motorJ_DE_H_tanpa_label.csv,25600,1772,g,DE,H,,SINTETIS - label tidak diketahui (uji tanpa label); severity 0.55

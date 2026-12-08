@@ -1,0 +1,13 @@
+CONTOH DATA LAPANGAN (SINTETIS - BUKAN HASIL PENGUKURAN NYATA)
+Dibuat dengan model simulasi yang sama (geometri SKF 6205, profil CWRU_6205),
+disimpan pada fs 25.600 Hz (seperti CSI Fmax 10 kHz), 3 detik per file,
+dalam beberapa format untuk menguji import & batch:
+  - 1 kolom amplitudo (g)
+  - kolom waktu (detik) + amplitudo, dengan baris judul
+  - kolom waktu (milidetik) + amplitudo
+  - amplitudo dalam m/s2 (diatur lewat kolom 'satuan')
+Cara uji: GUI -> tab Batch -> Pilih daftar pengukuran -> daftar_pengukuran.csv
+          -> model_CWRU_6205.mat (atau model_bearing.mat) -> JALANKAN BATCH.
+Hasil yang diharapkan: prediksi sesuai kolom label (empat baris Normal juga
+bisa dipakai untuk mencoba tombol Kalibrasi baseline).
+JANGAN dilaporkan sebagai data lapangan.

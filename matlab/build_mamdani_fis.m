@@ -1,4 +1,4 @@
-function fis = build_mamdani_fis()
+function fis = build_mamdani_fis(P)
 %BUILD_MAMDANI_FIS  FIS Mamdani penilai tingkat keparahan kerusakan bearing.
 %   Input 1 : DFI      = Defect Frequency Index = max(EnvBPFO, EnvBPFI, EnvBSF)
 %   Input 2 : RMS      = nilai RMS percepatan (g)
@@ -7,6 +7,13 @@ function fis = build_mamdani_fis()
 %   Metode  : AND = min, implikasi = min, agregasi = max, defuzzifikasi = centroid
 %   Basis aturan: 27 aturan (3 x 3 x 3), monoton terhadap ketiga input.
 %   Membutuhkan Fuzzy Logic Toolbox (R2018b atau lebih baru).
+%
+%   build_mamdani_fis(P): fungsi keanggotaan RMS diskalakan dengan P.ampScale
+%   (hasil kalibrasi baseline mesin sehat). DFI dan kurtosis tidak bergantung
+%   pada skala amplitudo sehingga tidak diubah. Tanpa argumen = skala 1.
+
+s = 1;
+if nargin >= 1 && isfield(P, 'ampScale'), s = P.ampScale; end
 
 fis = mamfis('Name', 'BearingSeverity');
 
@@ -15,10 +22,10 @@ fis = addMF(fis, 'DFI', 'trapmf', [0 0 6 15],       'Name', 'Rendah');
 fis = addMF(fis, 'DFI', 'trimf',  [8 35 70],        'Name', 'Sedang');
 fis = addMF(fis, 'DFI', 'trapmf', [45 90 150 150],  'Name', 'Tinggi');
 
-fis = addInput(fis, [0 0.4], 'Name', 'RMS');
-fis = addMF(fis, 'RMS', 'trapmf', [0 0 0.09 0.11],    'Name', 'Rendah');
-fis = addMF(fis, 'RMS', 'trimf',  [0.09 0.13 0.18],   'Name', 'Sedang');
-fis = addMF(fis, 'RMS', 'trapmf', [0.14 0.2 0.4 0.4], 'Name', 'Tinggi');
+fis = addInput(fis, [0 0.4]*s, 'Name', 'RMS');
+fis = addMF(fis, 'RMS', 'trapmf', [0 0 0.09 0.11]*s,    'Name', 'Rendah');
+fis = addMF(fis, 'RMS', 'trimf',  [0.09 0.13 0.18]*s,   'Name', 'Sedang');
+fis = addMF(fis, 'RMS', 'trapmf', [0.14 0.2 0.4 0.4]*s, 'Name', 'Tinggi');
 
 fis = addInput(fis, [0 30], 'Name', 'Kurtosis');
 fis = addMF(fis, 'Kurtosis', 'trapmf', [0 0 3.3 4.5],   'Name', 'Rendah');

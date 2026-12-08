@@ -12,15 +12,27 @@ function x = simulate_bearing_signal(cls, sev, rpm, noise, P)
 %               + sum_k A_k q(t_k) h(t - t_k)
 %   h(t) = respon impuls resonansi struktur (orde-2 teredam), t_k = deretan
 %   tumbukan pada frekuensi kerusakan dengan jitter slip 1%, q(t) = modulasi
-%   amplitudi oleh zona beban (inner race: fr, ball: FTF, outer race: tetap).
+%   amplitudo oleh zona beban (inner race: fr, ball: FTF, outer race: tetap).
+%
+%   Penyesuaian per profil mesin (bearing_params):
+%   - P.ampScale : skala amplitudo komponen poros, impuls, dan komponen
+%                  tambahan (hasil kalibrasi baseline mesin sehat). Argumen
+%                  noise sudah dalam satuan g absolut (sudah diskalakan).
+%   - P.extra    : komponen periodik tambahan, mis. mesh roda gigi
+%                  (frekuensi = P.extra.mult x fr, amplitudo P.extra.amp g).
+%   Bilangan acak komponen tambahan diambil SETELAH semua bilangan acak model
+%   dasar, sehingga profil tanpa komponen tambahan menghasilkan sinyal yang
+%   identik dengan versi awal program.
 
+P  = lengkapi_param(P);
 N  = P.N;  fs = P.fs;
 t  = (0:N-1)'/fs;
 fr = rpm/60;
+g  = P.ampScale;
 
 % --- komponen poros (unbalance ringan) + derau ---
-x = (0.02 + 0.03*rand)*sin(2*pi*fr*t + 2*pi*rand) + ...
-    (0.01 + 0.02*rand)*sin(2*pi*2*fr*t + 2*pi*rand);
+x = g*((0.02 + 0.03*rand)*sin(2*pi*fr*t + 2*pi*rand) + ...
+       (0.01 + 0.02*rand)*sin(2*pi*2*fr*t + 2*pi*rand));
 x = x + noise*randn(N,1);
 
 if cls > 0
@@ -47,7 +59,7 @@ if cls > 0
         case 2, q = 0.6 + 0.4*cos(2*pi*fr*tk);
         case 3, q = 0.6 + 0.4*cos(2*pi*P.mult.FTF*fr*tk);
     end
-    amp = P.A0*sev*q.*(1 + 0.1*randn(nk,1));
+    amp = P.A0*g*sev*q.*(1 + 0.1*randn(nk,1));
 
     imp = zeros(N+Lh,1);
     for k = 1:nk
@@ -57,5 +69,10 @@ if cls > 0
         end
     end
     x = x + imp(1:N);
+end
+
+% --- komponen periodik tambahan (mis. mesh roda gigi), opsional ---
+for k = 1:numel(P.extra.mult)
+    x = x + g*P.extra.amp(k)*(0.7 + 0.6*rand)*sin(2*pi*P.extra.mult(k)*fr*t + 2*pi*rand);
 end
 end
