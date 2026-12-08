@@ -162,6 +162,56 @@ def plot_severity(fz):
     return fig
 
 
+def plot_points_layout(highlight=None):
+    """Skema tampak samping motor - kopling - airend dengan lokasi titik ukur."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    ax.set_xlim(0, 680)
+    ax.set_ylim(420, 20)
+    ax.axis("off")
+    box = lambda x, y, w, h, fc: ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=8",
+                                                             fc=fc, ec=INK2, lw=0.8))
+    box(40, 172, 22, 62, "#f1efe8")
+    box(62, 150, 210, 110, "#f1efe8")
+    ax.text(167, 196, "Motor induksi", ha="center", va="center", fontsize=10, color=INK)
+    ax.text(167, 218, "(kipas di sisi kiri)", ha="center", va="center", fontsize=8, color=INK2)
+    ax.plot([272, 312], [205, 205], color=INK2, lw=3)
+    box(312, 188, 26, 34, "#f1efe8")
+    ax.plot([338, 378], [205, 205], color=INK2, lw=3)
+    ax.text(325, 246, "Kopling", ha="center", fontsize=8, color=INK2)
+    box(378, 160, 232, 100, "#e1f5ee")
+    ax.text(494, 200, "Airend + gear", ha="center", va="center", fontsize=10, color=INK)
+    ax.text(494, 222, "rotor screw male/female", ha="center", va="center", fontsize=8, color=INK2)
+    ax.plot([30, 640], [272, 272], color=INK2, lw=0.6)
+    ax.text(335, 292, "Base / skid kompresor", ha="center", fontsize=8, color=INK2)
+    locs = {"MO": (84, 150, "Motor NDE (kipas)"), "MI": (250, 150, "Motor DE (kopling)"),
+            "CI": (400, 160, "Airend sisi input"), "CO": (588, 160, "Airend sisi discharge")}
+    for code, (x, y, lab) in locs.items():
+        on = highlight == code
+        ax.plot([x, x], [y - 8, 100], color=MARK, lw=0.6, ls=(0, (3, 3)))
+        ax.scatter([x], [y], s=150 if on else 70, color="#D85A30" if on else "#F0997B", ec=INK if on else "none",
+                   lw=1.2, zorder=5)
+        ax.text(x, 70, code, ha="center", fontsize=11, color=INK, fontweight="bold" if on else "normal")
+        ax.text(x, 88, lab, ha="center", fontsize=8, color=INK2)
+    ax.annotate("", xy=(60, 355), xytext=(60, 322), arrowprops=dict(arrowstyle="->", color=INK2))
+    ax.text(76, 342, "V  vertikal: atas housing bearing", fontsize=8, color=INK2, va="center")
+    ax.scatter([300], [338], s=60, facecolors="none", edgecolors=INK2)
+    ax.scatter([300], [338], s=6, color=INK2)
+    ax.text(314, 342, "H  horizontal: samping housing, tegak lurus poros", fontsize=8, color=INK2, va="center")
+    ax.annotate("", xy=(84, 392), xytext=(48, 392), arrowprops=dict(arrowstyle="->", color=INK2))
+    ax.text(92, 396, "A  aksial: searah poros", fontsize=8, color=INK2, va="center")
+    ax.text(300, 396, "P  PeakVue: di titik H/V terdekat zona beban bearing", fontsize=8, color=INK2, va="center")
+    fig.tight_layout()
+    return fig
+
+
+POINT_CODE_MD = """**Cara membaca kode titik ukur** (3 huruf):
+huruf 1 = komponen (**M** motor, **C** compressor/airend) - huruf 2 = sisi (**O** outboard, jauh dari kopling;
+**I** inboard, dekat kopling) - huruf 3 = arah (**H** horizontal, **V** vertikal, **A** aksial; **P** = PeakVue).
+Contoh: `MIH` = motor, sisi kopling, horizontal. Sensor ditempel di housing bearing, sedekat mungkin dengan bearing,
+di titik bertanda permanen agar tren konsisten. Susunan unit di lapangan perlu dicocokkan dengan skema ini."""
+
+
 # ================================================================ sidebar
 st.sidebar.title("Pengaturan")
 machine = st.sidebar.selectbox("Model kompresor", list(core.MACHINES), index=0)
@@ -254,17 +304,23 @@ with tab_diag:
         default_pt = {"UNBALANCE": "MIH", "MISALIGNMENT": "MIA", "LOOSENESS": "MOV", "GEAR_WEAR": "CIH",
                       "AIREND_ROTOR_LOBE": "COH", "ELECTRICAL_2FL": "MIH"}.get(fz["prediction"], "MIH")
         cs1, cs2 = st.columns([1, 3])
-        pt = cs1.selectbox("Titik ukur", spec_pts, index=spec_pts.index(default_pt) if default_pt in spec_pts else 0)
+        pt = cs1.selectbox("Titik ukur", spec_pts, index=spec_pts.index(default_pt) if default_pt in spec_pts else 0,
+                           format_func=lambda p: f"{p} - {core.point_desc(p)}")
         xmax = cs2.select_slider("Rentang frekuensi (Hz)", [200, 400, 1000, 2000],
                                  value=2000 if fz["prediction"] == "GEAR_WEAR" else 1000 if fz["prediction"] == "AIREND_ROTOR_LOBE" else 400)
         mv = next(m for m in meas_list if m.kind == "spectrum" and m.point == pt)
-        st.pyplot(plot_spectrum(mv, kin, xmax, f"{pt} - spektrum kecepatan", "mm/s RMS", core.to_mm_s_rms))
+        st.pyplot(plot_spectrum(mv, kin, xmax, f"{pt} ({core.point_desc(pt)}) - spektrum kecepatan", "mm/s RMS",
+                                core.to_mm_s_rms))
+        with st.expander(f"Posisi titik ukur {pt} di mesin"):
+            st.pyplot(plot_points_layout(highlight=pt[:2]))
+            st.markdown(POINT_CODE_MD)
         pv_specs = [m for m in meas_list if m.kind == "peakvue_spectrum"]
         if pv_specs:
             pvp = st.selectbox("Titik PeakVue", [m.point for m in pv_specs],
-                               index=[m.point for m in pv_specs].index("MIP") if "MIP" in [m.point for m in pv_specs] else 0)
+                               index=[m.point for m in pv_specs].index("MIP") if "MIP" in [m.point for m in pv_specs] else 0,
+                               format_func=lambda p: f"{p} - {core.point_desc(p)}")
             mp = next(m for m in pv_specs if m.point == pvp)
-            st.pyplot(plot_spectrum(mp, kin, 500, f"{pvp} - spektrum PeakVue", "g pk"))
+            st.pyplot(plot_spectrum(mp, kin, 500, f"{pvp} ({core.point_desc(pvp)}) - spektrum PeakVue", "g pk"))
         st.caption("Garis putus-putus: frekuensi kerusakan terhitung dari rpm dan kinematika mesin.")
 
         # ---------------- detail
@@ -300,6 +356,7 @@ with tab_diag:
             st.dataframe(ft.round(3), hide_index=True)
             per = pd.DataFrame(pf).T[["overall_vel_mm_s_rms", "a_1X", "a_2X", "a_2FL_100Hz", "a_LPF", "a_GMF"]]
             per["zona_ISO"] = per.overall_vel_mm_s_rms.map(core.iso_zone)
+            per.insert(0, "posisi", [core.point_desc(p) for p in per.index])
             st.dataframe(per.round(3))
 
         out = dict(machine=machine, rpm=rpm, fuzzy=fz["prediction"], fuzzy_strength=fz["strength"][fz["prediction"]],
@@ -352,6 +409,11 @@ with tab_fuzzy:
 
 # ================================================================ TAB TENTANG
 with tab_about:
+    st.subheader("Posisi titik ukur")
+    st.pyplot(plot_points_layout())
+    st.markdown(POINT_CODE_MD)
+    st.dataframe(pd.DataFrame([{"Kode": p, "Posisi": core.point_desc(p)} for p in core.POINTS + list(core.PV_POINTS)]),
+                 hide_index=True)
     st.subheader("Tentang data")
     st.warning("Dataset bawaan dan contoh di aplikasi ini adalah **data simulasi** (sintetis) yang dibangkitkan dari "
                "model fisika getaran. Bukan hasil pengukuran alat CSI pada kompresor nyata.")
@@ -374,9 +436,6 @@ with tab_about:
   `-----`, lalu dua kolom: frekuensi (Hz) dan amplitudo. CSV dua kolom polos juga diterima, asalkan nama file
   diawali ID titik (mis. `MIH_spectrum.csv`, `MIP_peakvue_spectrum.csv`).
 - Satuan kecepatan: mm/s atau in/s, RMS atau Peak (dikonversi otomatis bila tertulis di header `Units`).
-
-**Titik ukur:** MO = Motor Outboard (NDE), MI = Motor Inboard (DE), CI = Compressor Inboard (sisi gear),
-CO = Compressor Outboard (sisi discharge); H/V/A = horizontal/vertikal/aksial; P = PeakVue.
 
 **Rujukan metode:** ISO 10816-3 (zona A-D, grup 2, pondasi rigid); Romahadi dkk., SINERGI 2021 (JST untuk diagnosis
 spektrum) dan 2024 (fuzzy untuk unbalance & misalignment).

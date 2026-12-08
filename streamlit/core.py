@@ -52,6 +52,14 @@ RECOMMEND = {
 }
 
 POINTS = ["MOH", "MOV", "MOA", "MIH", "MIV", "MIA", "CIH", "CIV", "CIA", "COH", "COV"]
+LOC_DESC = {"MO": "Motor outboard / NDE (sisi kipas)", "MI": "Motor inboard / DE (sisi kopling)",
+            "CI": "Compressor inboard (airend sisi input gear)", "CO": "Compressor outboard (airend sisi discharge)"}
+DIR_DESC = {"H": "horizontal", "V": "vertikal", "A": "aksial", "P": "PeakVue"}
+
+
+def point_desc(pid: str) -> str:
+    """Contoh: 'MIH' -> 'Motor inboard / DE (sisi kopling) - horizontal'."""
+    return f"{LOC_DESC.get(pid[:2], pid[:2])} - {DIR_DESC.get(pid[2:], pid[2:])}"
 PV_POINTS = {"MOP": "MO", "MIP": "MI", "CIP": "CI"}
 
 # ---------------------------------------------------------------- mesin
