@@ -21,6 +21,8 @@ Sistem diagnosis kerusakan bearing motor induksi berbasis integrasi JST dan logi
 | --- | --- | --- |
 | [`matlab/`](matlab) | Program utama: simulasi sinyal vibrasi bearing SKF 6205, analisis envelope, ekstraksi 10 fitur, JST, FIS Mamdani (27 aturan), ANFIS, dan GUI `BearingDiagnosisApp` | MATLAB R2020b+ dengan Deep Learning Toolbox dan Fuzzy Logic Toolbox: jalankan `main_bearing_fd`, lalu `BearingDiagnosisApp`. Detail di [`matlab/README.txt`](matlab/README.txt) |
 | [`python/`](python) | Implementasi referensi dengan algoritma dan parameter yang sama, untuk validasi silang hasil MATLAB | Python 3 + NumPy, SciPy, scikit-learn, Matplotlib: `python3 bearing_ref.py hasil`. Detail di [`python/README.txt`](python/README.txt) |
+| [`streamlit/`](streamlit) | Dashboard web diagnosis getaran kompresor IR M200-LV/M250-LV (data gaya CSI 2140): fuzzy Mamdani + JST untuk 9 kondisi (normal, unbalance, misalignment, looseness, bearing outer/inner race, gear, rotor airend, elektrik), tingkat keparahan, zona ISO 10816-3, unggah file spektrum/PeakVue | `pip install -r streamlit/requirements.txt` lalu `streamlit run streamlit/app.py`. Deploy online: Streamlit Community Cloud, *Main file path* `streamlit/app.py`. Detail di [`streamlit/README.md`](streamlit/README.md) |
+| [`dataset_csi_simulasi/`](dataset_csi_simulasi) | Generator dataset getaran **simulasi** gaya CSI 2140 untuk M200-LV/M250-LV (spektrum 6400 lines, PeakVue, 11 titik ukur, 9 kelas) beserta dokumentasi asumsi | `python3 dataset_csi_simulasi/generate_irm_csi.py M250` (atau `M200`). Detail di [`README_dataset_M200LV.md`](dataset_csi_simulasi/README_dataset_M200LV.md) |
 
 Ringkasan hasil MATLAB pada data uji (180 sinyal, `rng(42)`, dari [`matlab/hasil/ringkasan_hasil.txt`](matlab/hasil/ringkasan_hasil.txt)):
 
@@ -43,15 +45,23 @@ AI-Sistem-Instrumentasi/
 │   ├── ...                    fungsi pendukung (sinyal, envelope, fitur, FIS)
 │   ├── model_bearing.mat      model terlatih
 │   └── hasil/                 grafik PNG, file .fis, dataset fitur, ringkasan
-└── python/                    implementasi referensi Python
-    ├── bearing_ref.py
-    ├── figs_extra.py
-    ├── verifikasi_hasil_matlab.py
-    └── hasil/                 grafik PNG dan metrics.json
+├── python/                    implementasi referensi Python
+│   ├── bearing_ref.py
+│   ├── figs_extra.py
+│   ├── verifikasi_hasil_matlab.py
+│   └── hasil/                 grafik PNG dan metrics.json
+├── streamlit/                 dashboard web diagnosis kompresor (fuzzy + JST)
+│   ├── app.py                 antarmuka Streamlit
+│   ├── core.py                parser CSI, fitur, fuzzy Mamdani, JST
+│   ├── requirements.txt
+│   └── data/                  dataset fitur simulasi + contoh ekspor CSI per kelas
+├── dataset_csi_simulasi/      generator & dokumentasi dataset getaran simulasi
+└── .streamlit/config.toml     tema dashboard (harus di root untuk Community Cloud)
 ```
 
 ## Catatan
 
 - Versi terbaru tiap dokumen tetap ada di Claude Docs; file di repo ini adalah salinan per 8 Desember 2026.
 - Referensi (artikel jurnal, buku teks, dan manual kompresor) tidak disertakan di repo ini karena hak ciptanya milik penerbit.
+- Data di `streamlit/data/` dan `dataset_csi_simulasi/` adalah **data simulasi** dari model fisika getaran, bukan pengukuran nyata. Rasio gear, jumlah lobe, dan tipe bearing kompresor di dalamnya masih asumsi; akurasi pada data simulasi (≈100%) perlu divalidasi dengan data lapangan.
 - Nilai yang ditandai "asumsi" di dokumen 02–04 (daya motor, rpm, tipe bearing) perlu dicek terhadap nameplate motor sebelum dipakai.
